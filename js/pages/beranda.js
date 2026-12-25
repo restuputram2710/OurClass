@@ -26,8 +26,8 @@
     else { status = '<span class="pill slate">Tidak ada jadwal hari ini</span>'; cta = '<a class="btn btn-outline" href="#/absensi">' + ic('absensi') + 'Buka Absensi</a>'; }
     const nMapel = d.jadwal.length;
     const lead = d.libur ? 'Selamat beristirahat. Data kelas tetap bisa Anda tinjau kapan saja.'
-      : nMapel ? 'Kelas ' + esc(c.nama_kelas) + ' memulai hari dengan ' + nMapel + ' mata pelajaran.' + (k.sudah_diisi ? ' Kehadiran sudah tercatat.' : ' Pastikan absensi jam pertama tersimpan.')
-        : 'Kelas ' + esc(c.nama_kelas) + ' — ' + d.siswa.total + ' siswa aktif.';
+      : nMapel ? esc(UI.namaKelas(c.nama_kelas)) + ' memulai hari dengan ' + nMapel + ' mata pelajaran.' + (k.sudah_diisi ? ' Kehadiran sudah tercatat.' : ' Pastikan absensi jam pertama tersimpan.')
+        : esc(UI.namaKelas(c.nama_kelas)) + ' — ' + d.siswa.total + ' siswa aktif.';
 
     const hero = '<section class="hero"><div class="hero-body">' +
       '<div class="row wrap gap-sm"><span class="pill">' + ic('clock', 'ic-sm') + esc(fmt.tglHari(d.tanggal)) + ' · <span data-clock>' + UI.nowParts().hm + '</span> WIB</span>' + status + '</div>' +

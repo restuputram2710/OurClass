@@ -85,6 +85,7 @@
     printer: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
     cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m9 14 2 2 4-4"/>',
     list: '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+    sheet: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
     file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
     filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>',
     star: '<path d="M11.52 2.3a.53.53 0 0 1 .96 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.13a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .29-.9l5.17-.76a2.12 2.12 0 0 0 1.6-1.16z"/>',
@@ -413,6 +414,8 @@
     el.classList.add('invalid'); el.focus();
     const f = el.closest('.field'); if (f) f.appendChild(h('<div class="err-msg">' + ic('alert-circle', 'ic-sm') + esc(msg) + '</div>'));
   }
+  /** "XII MIPA 2" → "Kelas XII MIPA 2"; "Kelas Saya" tetap "Kelas Saya" (tidak dobel). */
+  function namaKelas(n) { n = String(n || '').trim(); return /^kelas\b/i.test(n) ? n : n ? 'Kelas ' + n : 'Kelas'; }
   function siswaOptions(list, selected, placeholder) {
     return '<option value="">' + esc(placeholder || 'Pilih siswa…') + '</option>' + list.map(s => '<option value="' + esc(s.id) + '"' + (s.id === selected ? ' selected' : '') + '>' + esc((s.no_absen ? s.no_absen + '. ' : '') + s.nama_lengkap) + '</option>').join('');
   }
@@ -420,7 +423,7 @@
   window.UI = {
     esc, $, $$, h, on, ic, fmt, salam, inisial, avatar, statusBadge, STATUS, toast, modal, confirmDlg, popover, closePop, menuItems,
     empty, skeleton, ring, barChart, groupBars, donut, animate, illus, readAsDataURL, loadImg, resizeImage, dataUrlBytes, b64ToBlob, download, openFile,
-    copyText, waLink, applyTheme, themeVars, contrast, hexRgb, mix, parseCSV, debounce, setBusy, formData, fieldError, siswaOptions,
+    copyText, waLink, applyTheme, themeVars, contrast, hexRgb, mix, parseCSV, debounce, setBusy, formData, fieldError, siswaOptions, namaKelas,
     today, addDays, dow, diffDays, isDate, nowParts, pad, BULAN, BULAN_P, HARI, HARI_P, reduceMotion
   };
 })();

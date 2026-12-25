@@ -4,7 +4,7 @@ Aplikasi manajemen kelas untuk wali kelas dan sekretaris yang ditunjuknya. Fitur
 
 - dashboard
 - absensi harian
-- kas dan tunggakan
+- kas dan tunggakan: rekap per pekan, bulan, 3 bulan, atau semester, dengan unduhan PDF dan Excel
 - periode haid
 - jadwal dan piket
 - insight dan perkembangan siswa
@@ -22,9 +22,12 @@ css/style.css         ← design system (Inter, primary #2563EB, token status H/
 js/config.js          ← SATU-SATUNYA berkas yang Anda isi: URL /exec Apps Script
 js/api.js             ← fetch ke GAS (text/plain), dedupe, batch, cache SWR
 js/ui.js              ← komponen, ikon, grafik, format
+js/kas-periode.js     ← rentang pekan / bulan / 3 bulan / semester untuk rekap kas
+js/xlsx.js            ← pembuat berkas Excel (.xlsx) langsung di browser
 js/app.js             ← login, tata letak (sidebar / bottom nav), router
 js/pages/*.js         ← satu berkas per menu
 PANDUAN-INSTALASI.md  ← panduan lengkap untuk pengguna awam
+PANDUAN-UPDATE-1.1.0.md ← cara memperbarui dari versi 1.0.0
 ```
 
 ## Konfigurasi

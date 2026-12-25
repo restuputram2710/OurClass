@@ -69,7 +69,7 @@
     let data = null, filter = 'semua', q = '', sort = 'absen', page = 1;
     const satuan = () => (data && data.satuan) || 'pekan';
     function head() {
-      return App.head('Data &amp; Direktori Siswa', 'Kelas ' + esc((App.config || {}).nama_kelas || '') + ' · Total <b data-total>' + (data ? data.siswa.filter(s => s.status === 'aktif').length : '–') + '</b> siswa aktif',
+      return App.head('Data &amp; Direktori Siswa', esc(UI.namaKelas((App.config || {}).nama_kelas)) + ' · Total <b data-total>' + (data ? data.siswa.filter(s => s.status === 'aktif').length : '–') + '</b> siswa aktif',
         (App.isWK() ? '<a class="btn btn-outline" href="#/pengaturan/impor">' + ic('upload') + 'Impor Data</a>' : '') + '<button class="btn btn-primary" data-add>' + ic('plus') + 'Tambah Siswa</button>', [['Siswa']]);
     }
     function filtered() {

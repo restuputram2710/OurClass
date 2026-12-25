@@ -89,7 +89,7 @@
       (piketToday.length ? '<div class="list">' + piketToday.map(p => '<div class="li soft">' + UI.avatar(p.nama, '', 'sm') + '<div class="grow"><div class="ttl small">' + esc(p.nama) + '</div><div class="sub">' + esc(p.tugas || '–') + '</div></div></div>').join('') + '</div>' : '<span class="small muted">Tidak ada petugas piket hari ini.</span>') +
       '<div class="divider"></div><div class="card-title mb" style="font-size:14px">Rotasi Regu Mingguan</div><div class="list" style="gap:8px">' + [1, 2, 3, 4, 5].map(h => '<div class="row between small' + (h === d.hari_ini ? ' t-primary' : '') + '"><b>' + UI.HARI[h] + '</b><span class="muted" style="text-align:right;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(piketHari(h).map(p => p.nama.split(' ')[0]).join(', ') || '–') + '</span></div>').join('') + '</div></div>';
 
-    view.innerHTML = App.head('Jadwal Pelajaran &amp; Piket', 'Kelola agenda mata pelajaran mingguan dan rotasi regu piket kelas ' + esc((App.config || {}).nama_kelas || ''),
+    view.innerHTML = App.head('Jadwal Pelajaran &amp; Piket', 'Kelola agenda mata pelajaran mingguan dan rotasi regu piket ' + esc(UI.namaKelas((App.config || {}).nama_kelas)),
       '<button class="btn btn-outline" data-tabgo="piket">' + ic('brush') + 'Atur Regu Piket</button><button class="btn btn-primary" data-add-j>' + ic('plus') + 'Tambah Mata Pelajaran</button>', [['Jadwal & Piket']]) +
       '<div class="stack"><div class="grid g4 stagger">' +
       '<div class="card stat"><div class="row between"><span class="t-label">Total Sesi / Pekan</span><span class="icon-chip sm">' + ic('clock') + '</span></div><div class="val"><span class="t-metric">' + totalSesi + '</span><small>sesi</small></div></div>' +

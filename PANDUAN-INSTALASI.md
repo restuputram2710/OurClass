@@ -1,6 +1,6 @@
 # Panduan Instalasi Our Class
 
-**Versi 1.0.0.** Panduan ini ditulis untuk wali kelas yang belum pernah memakai Apps Script atau GitHub. Ikuti urutannya dari atas ke bawah. Setiap langkah punya tanda berhasil, jadi Anda bisa mencocokkan hasilnya sebelum lanjut.
+**Versi 1.1.0.** Panduan ini ditulis untuk wali kelas yang belum pernah memakai Apps Script atau GitHub. Ikuti urutannya dari atas ke bawah. Setiap langkah punya tanda berhasil, jadi Anda bisa mencocokkan hasilnya sebelum lanjut.
 
 ---
 
@@ -69,7 +69,7 @@ Berkas ini mengatur zona waktu **Asia/Jakarta**. Tanpa berkas ini, tanggal absen
 3. Tunggu sampai **Log eksekusi** menampilkan baris seperti ini:
 
 ```
-🚀 Menyiapkan Our Class v1.0.0 …
+🚀 Menyiapkan Our Class v1.1.0 …
 📁 Folder dibuat: https://drive.google.com/drive/folders/…
 🗃️ Spreadsheet dibuat: OurClass_DB
 🗃️ Spreadsheet dibuat: OurClass_Sensitif
@@ -95,7 +95,7 @@ Fungsi `setupAppEnvironment` **aman dijalankan ulang**. Menjalankannya lagi tida
 1. Klik tombol biru **Terapkan** (*Deploy*) → **Deployment baru** (*New deployment*).
 2. Klik ikon ⚙️ di samping "Pilih jenis", lalu pilih **Aplikasi web** (*Web app*).
 3. Isi:
-   - **Deskripsi:** `Our Class v1.0.0`
+   - **Deskripsi:** `Our Class v1.1.0`
    - **Jalankan sebagai** (*Execute as*): **Saya** (*Me*)
    - **Yang memiliki akses** (*Who has access*): **Siapa saja** (*Anyone*)
 4. Klik **Terapkan** (*Deploy*), lalu salin **URL aplikasi web**. Bentuknya:
@@ -104,7 +104,7 @@ Fungsi `setupAppEnvironment` **aman dijalankan ulang**. Menjalankannya lagi tida
 ✅ **Tanda berhasil:** buka URL itu di tab baru. Akan muncul teks seperti ini:
 
 ```
-{"success":true,"data":{"app":"Our Class","versi":"1.0.0","pesan":"API aktif. Gunakan POST untuk aksi lain."},…}
+{"success":true,"data":{"app":"Our Class","versi":"1.1.0","pesan":"API aktif. Gunakan POST untuk aksi lain."},…}
 ```
 
 > ⚠️ Gunakan URL yang berakhiran **`/exec`**, bukan `/dev`. URL `/dev` hanya bisa dibuka oleh Anda sendiri.

@@ -11,7 +11,7 @@
   const C = window.APP_CONFIG || {};
   const URL_ = String(C.GAS_URL || '');
   const TOKEN_KEY = 'oc_token';
-  const READ = /^(ping|public\.config|auth\.me|batch|dashboard\.get|siswa\.(list|get)|absensi\.(day|rekap)|kas\.get|jadwal\.get|insight\.get|notul\.list|periode\.list|laporan\.list|file\.get|set\.get|akun\.list|log\.list|arsip\.list|import\.scan)$/;
+  const READ = /^(ping|public\.config|auth\.me|batch|dashboard\.get|siswa\.(list|get)|absensi\.(day|rekap)|kas\.(get|rekap)|jadwal\.get|insight\.get|notul\.list|periode\.list|laporan\.list|file\.get|set\.get|akun\.list|log\.list|arsip\.list|import\.scan)$/;
   // Data yang TIDAK pernah disimpan di browser (sensitif / berukuran besar / selalu segar)
   const NO_STORE = /^(periode\.|file\.get|auth\.|log\.list|arsip\.list|akun\.list|import\.)/;
 
